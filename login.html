@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electro Mart Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    display:flex;
+    gap:30px;
+    align-items:flex-start;
+}
+
+.left,
+.right{
+    width:380px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.left h2,
+.right h2{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"]{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.radio-group,
+.checkbox-group{
+    margin-top:8px;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    min-height:18px;
+    display:block;
+    margin-top:4px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:5px;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+
+.right{
+    display:none;
+}
+
+.details p{
+    background:#f8f9fa;
+    padding:10px;
+    border-radius:5px;
+    margin:10px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Login Form -->
+
+    <div class="left">
+
+        <h2>Electro Mart Login</h2>
+
+        <label>Name</label>
+        <input type="text" id="name">
+        <span class="error" id="nameError"></span>
+
+        <label>Email</label>
+        <input type="email" id="email">
+        <span class="error" id="emailError"></span>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <span class="error" id="passwordError"></span>
+
+        <label>Gender</label>
+
+        <div class="radio-group">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <span class="error" id="genderError"></span>
+
+        <label>Interest</label>
+
+        <div class="checkbox-group">
+            <input type="checkbox" class="interest" value="Mobile"> Mobile
+            <input type="checkbox" class="interest" value="Laptop"> Laptop
+            <input type="checkbox" class="interest" value="Gaming PC"> Gaming PC
+        </div>
+
+        <span class="error" id="interestError"></span>
+
+        <button onclick="showData()">Preview Details</button>
+
+    </div>
+
+    <!-- User Details Box -->
+
+    <div class="right" id="detailsBox">
+
+        <h2>User Details</h2>
+
+        <div class="details" id="output"></div>
+
+        <button onclick="finalSubmit()">
+            Submit
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function showData(){
+
+    document.getElementById("nameError").innerHTML="";
+    document.getElementById("emailError").innerHTML="";
+    document.getElementById("passwordError").innerHTML="";
+    document.getElementById("genderError").innerHTML="";
+    document.getElementById("interestError").innerHTML="";
+
+    let valid=true;
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let password=document.getElementById("password").value.trim();
+
+    let gender=document.querySelector('input[name="gender"]:checked');
+    let interests=document.querySelectorAll('.interest:checked');
+
+    if(name===""){
+        document.getElementById("nameError").innerHTML="Please enter your name";
+        valid=false;
+    }
+
+    if(email===""){
+        document.getElementById("emailError").innerHTML="Please enter your email";
+        valid=false;
+    }
+
+    if(password===""){
+        document.getElementById("passwordError").innerHTML="Please enter your password";
+        valid=false;
+    }
+
+    if(!gender){
+        document.getElementById("genderError").innerHTML="Please select gender";
+        valid=false;
+    }
+
+    if(interests.length===0){
+        document.getElementById("interestError").innerHTML="Please select at least one interest";
+        valid=false;
+    }
+
+    if(valid){
+
+        document.getElementById("detailsBox").style.display="block";
+
+        let selected=[];
+
+        interests.forEach(function(item){
+            selected.push(item.value);
+        });
+
+        document.getElementById("output").innerHTML=
+        "<p><b>Name:</b> "+name+"</p>"+
+        "<p><b>Email:</b> "+email+"</p>"+
+        "<p><b>Password:</b> "+password+"</p>"+
+        "<p><b>Gender:</b> "+gender.value+"</p>"+
+        "<p><b>Interest:</b> "+selected.join(", ")+"</p>";
+    }
+}
+
+/* Final Submit */
+
+function finalSubmit(){
+
+    alert("Submitted Successfully!");
+
+    window.location.href="index.html";
+
+}
+
+/* Hide Errors While Typing */
+
+document.getElementById("name").addEventListener("input",function(){
+    document.getElementById("nameError").innerHTML="";
+});
+
+document.getElementById("email").addEventListener("input",function(){
+    document.getElementById("emailError").innerHTML="";
+});
+
+document.getElementById("password").addEventListener("input",function(){
+    document.getElementById("passwordError").innerHTML="";
+});
+
+document.querySelectorAll('input[name="gender"]').forEach(function(item){
+    item.addEventListener("change",function(){
+        document.getElementById("genderError").innerHTML="";
+    });
+});
+
+document.querySelectorAll('.interest').forEach(function(item){
+    item.addEventListener("change",function(){
+        document.getElementById("interestError").innerHTML="";
+    });
+});
+
+</script>
+
+</body>
+</html>
